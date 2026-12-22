@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Achadinhos da curiosidades_baratas_</title>
+<meta name="description" content="Todos os produtos dos vídeos, com o link para comprar no Mercado Livre.">
+<style>
+@font-face{font-family:Pop;src:url(poppins.ttf);font-display:swap}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#FFF4DC;color:#2B1436;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:#FF5A3C;padding:28px 16px 24px}
+header>*,main,footer{max-width:760px;margin-inline:auto}
+h1{font:800 34px/1.08 Pop,system-ui,sans-serif;margin-block:0 10px}
+header p{margin-block:0 16px;font-size:17px;font-weight:600}
+label{display:block;font-weight:700;margin-bottom:6px}
+input{width:100%;height:52px;border:3px solid #2B1436;border-radius:12px;background:#fff;color:#2B1436;font:600 18px system-ui,sans-serif;padding:0 14px}
+input:focus-visible,a:focus-visible{outline:4px solid #FFD23F;outline-offset:2px}
+main{padding:18px 16px 8px}
+.aviso{margin:0 0 16px;font-size:15px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+li a{display:grid;grid-template-columns:124px minmax(0,1fr);background:#fff;border:3px solid #2B1436;border-radius:16px;overflow:hidden;color:inherit;text-decoration:none}
+.f{position:relative;background:#19B8A6;min-height:150px}
+.f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.n{position:absolute;left:0;top:0;background:#FFD23F;border:solid #2B1436;border-width:0 3px 3px 0;border-radius:0 0 12px 0;font:800 18px/1 Pop,system-ui,sans-serif;padding:8px 10px}
+.t{padding:12px 14px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+h2{font-size:16px;line-height:1.3;margin:0}
+.p{font:800 25px/1.1 Pop,system-ui,sans-serif}
+.v{font-size:13px}
+.b{margin-top:auto;background:#2B1436;color:#fff;border-radius:10px;padding:11px 14px;font-weight:700}
+#nada{font-weight:600}
+footer{padding:16px 16px 36px;font-size:14px}footer a{color:inherit}
+@media(min-width:620px){h1{font-size:44px}li a{grid-template-columns:200px minmax(0,1fr)}.t{padding:16px 20px}h2{font-size:18px}}
+</style></head><body>
+<header><h1>Os achadinhos dos vídeos</h1><p>Ache o número que está na legenda do vídeo e toque para comprar no Mercado Livre.</p>
+<label for="q">Número ou nome do produto</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: 4 ou manta"></header>
+<main><p class="aviso"><b>Publicidade:</b> os links são de afiliado. Se você comprar por eles, eu posso ganhar comissão.</p>
+<ul id="l"></ul><p id="nada" role="status">Carregando os produtos...</p></main>
+<footer>As fotos são ilustrativas. Confira o modelo, o preço e o estoque no anúncio. Fotos: <a href="https://www.pexels.com" rel="noopener">Pexels</a>.<br><a href="https://www.instagram.com/curiosidades_baratas_/" rel="noopener">@curiosidades_baratas_</a></footer>
+<script>{
+const l=document.getElementById("l"),q=document.getElementById("q"),nada=document.getElementById("nada");let itens=[];
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const limpo=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const certo=u=>{try{const x=new URL(u);return x.protocol==="https:"&&/(^|\.)(meli\.la|mercadolivre\.com(\.br)?)$/.test(x.hostname)}catch{return false}};
+function cartao(p){
+  const li=el("li"),a=el("a"),f=el("div","f"),t=el("div","t");a.href=p.link;a.target="_blank";a.rel="sponsored noopener";
+  if(/^\d+$/.test(p.foto||"")){const i=el("img");i.alt="";i.loading="lazy";i.src=`https://images.pexels.com/photos/${p.foto}/pexels-photo-${p.foto}.jpeg?auto=compress&cs=tinysrgb&w=500`;f.append(i)}
+  f.append(el("span","n","nº "+p.n));t.append(el("h2","",p.nome));
+  const [y,m,d]=(p.visto||"").split("-").map(Number),dias=(Date.now()-new Date(y,m-1,d))/864e5;   // preço antigo não aparece
+  if(dias<5){t.append(el("span","p",p.preco.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})),el("span","v",`Preço visto em ${String(d).padStart(2,"0")}/${String(m).padStart(2,"0")}, pode mudar`))}
+  t.append(el("span","b",dias<5?"Ver a oferta":"Ver o preço"));a.append(f,t);li.append(a);return li}
+function mostrar(){
+  const b=limpo(q.value.trim()).replace(/^n?[º°o]?\s*(?=\d+$)/,""),v=itens.filter(p=>!b||(/^\d+$/.test(b)?p.n===+b:limpo(p.nome).includes(b)));
+  l.replaceChildren(...v.map(cartao));nada.textContent=v.length?"":"Não achei esse produto. Apague a busca para ver todos."}
+q.addEventListener("input",mostrar);
+fetch("produtos.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  const g=p=>p.quando?new Date(p.quando).getTime():Infinity,ag=Date.now(),posto=p=>g(p)<=ag;
+  itens=d.filter(p=>certo(p.link)).sort((a,b)=>posto(b)-posto(a)||(posto(a)?g(b)-g(a):(g(a)===g(b)?a.n-b.n:g(a)-g(b))));mostrar()   // último vídeo primeiro
+}).catch(()=>{nada.textContent="Os produtos não carregaram. Atualize a página."});
+}</script></body></html>
