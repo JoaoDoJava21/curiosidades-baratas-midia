@@ -1,12 +1,57 @@
 [
  {
+  "n": 21,
+  "nome": "Cafeteira Italiana de Aço Inox para 6 Xícaras 300 ml",
+  "preco": 50.99,
+  "visto": "2026-12-25",
+  "link": "https://meli.la/2n8c4Eg",
+  "foto": "17384066",
+  "quando": null
+ },
+ {
+  "n": 20,
+  "nome": "Chaleira Elétrica Inox 1,8 L 1000W com Desligamento Automático 127V",
+  "preco": 39.9,
+  "visto": "2026-12-25",
+  "link": "https://meli.la/12Q5dAK",
+  "foto": "37309530",
+  "quando": null
+ },
+ {
+  "n": 19,
+  "nome": "Jogo de Lençol King 3 Peças Cáqui com Elástico",
+  "preco": 46.9,
+  "visto": "2026-12-25",
+  "link": "https://meli.la/1PYJsDb",
+  "foto": "30761844",
+  "quando": null
+ },
+ {
+  "n": 18,
+  "nome": "Espelho Redondo Decorativo 60 cm com Alça de Couro Preto",
+  "preco": 69.9,
+  "visto": "2026-12-25",
+  "link": "https://meli.la/2ftJaSf",
+  "foto": "16778142",
+  "quando": null
+ },
+ {
+  "n": 17,
+  "nome": "Kit 50 Cabides de Veludo Slim Antideslizante Preto",
+  "preco": 72.9,
+  "visto": "2026-12-25",
+  "link": "https://meli.la/2Zirpa7",
+  "foto": "6612782",
+  "quando": null
+ },
+ {
   "n": 16,
   "nome": "Cortina de LED 3 x 3 m com 300 Leds Luz Amarela",
   "preco": 33.91,
   "visto": "2026-12-23",
   "link": "https://meli.la/2uqmocg",
   "foto": "35225829",
-  "quando": null
+  "quando": "2026-12-25T21:00:00-03:00"
  },
  {
   "n": 15,
@@ -15,7 +60,7 @@
   "visto": "2026-12-23",
   "link": "https://meli.la/1UGumSD",
   "foto": "12200060",
-  "quando": null
+  "quando": "2026-12-25T18:30:00-03:00"
  },
  {
   "n": 14,
@@ -24,7 +69,7 @@
   "visto": "2026-12-23",
   "link": "https://meli.la/1qJvDaW",
   "foto": "16132914",
-  "quando": null
+  "quando": "2026-12-25T15:00:00-03:00"
  },
  {
   "n": 13,
@@ -33,7 +78,7 @@
   "visto": "2026-12-23",
   "link": "https://meli.la/2zWMSNN",
   "foto": "7263025",
-  "quando": null
+  "quando": "2026-12-25T12:00:00-03:00"
  },
  {
   "n": 12,
@@ -42,7 +87,7 @@
   "visto": "2026-12-23",
   "link": "https://meli.la/1x4Mqnq",
   "foto": "20341362",
-  "quando": null
+  "quando": "2026-12-24T21:00:00-03:00"
  },
  {
   "n": 11,
@@ -51,7 +96,7 @@
   "visto": "2026-12-23",
   "link": "https://meli.la/27ePbST",
   "foto": "796620",
-  "quando": null
+  "quando": "2026-12-24T18:30:00-03:00"
  },
  {
   "n": 10,
@@ -60,7 +105,7 @@
   "visto": "2026-12-22",
   "link": "https://meli.la/2gua2cc",
   "foto": "41109007",
-  "quando": null
+  "quando": "2026-12-24T15:00:00-03:00"
  },
  {
   "n": 9,
@@ -69,7 +114,7 @@
   "visto": "2026-12-22",
   "link": "https://meli.la/25QyPRK",
   "foto": "29356269",
-  "quando": null
+  "quando": "2026-12-24T12:00:00-03:00"
  },
  {
   "n": 8,
